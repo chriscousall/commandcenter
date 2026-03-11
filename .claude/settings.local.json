@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"C:\\\\.Projects\\\\Command Center\" -type f -name \"*\" 2>/dev/null | head -30)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes 2>&1)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npx create-next-app@latest ./tmp-scaffold --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes 2>&1)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && cp -r ./tmp-scaffold/. . && rm -rf ./tmp-scaffold && ls -la)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npm install swr axios rss-parser zustand clsx tailwind-merge lucide-react 2>&1)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npm run build 2>&1)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npm run build 2>&1 | tail -20)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && npm install react-grid-layout @types/react-grid-layout 2>&1)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && node -e \"const rgl = require\\('react-grid-layout'\\); console.log\\(Object.keys\\(rgl\\)\\)\")",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && node -e \"const {ResponsiveGridLayout} = require\\('react-grid-layout'\\); console.log\\(typeof ResponsiveGridLayout\\)\")",
+      "Bash(ls \"C:\\\\.Projects\\\\Command Center\\\\node_modules\\\\react-grid-layout\\\\dist\\\\\" && cat \"C:\\\\.Projects\\\\Command Center\\\\node_modules\\\\@types\\\\react-grid-layout\\\\index.d.ts\" 2>/dev/null | head -80)",
+      "Bash(find \"C:\\\\.Projects\\\\Command Center\\\\node_modules\\\\@types\\\\react-grid-layout\" -name \"*.d.ts\" 2>/dev/null | head -5; find \"C:\\\\.Projects\\\\Command Center\\\\node_modules\\\\react-grid-layout\" -name \"*.d.ts\" 2>/dev/null | head -5)",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && node -e \"\nconst rgl = require\\('react-grid-layout'\\);\nconst {ResponsiveGridLayout, useResponsiveLayout, useContainerWidth} = rgl;\nconsole.log\\('ResponsiveGridLayout:', typeof ResponsiveGridLayout\\);\nconsole.log\\('useResponsiveLayout:', typeof useResponsiveLayout\\);\nconsole.log\\('useContainerWidth:', typeof useContainerWidth\\);\n\")",
+      "Bash(cd \"C:\\\\.Projects\\\\Command Center\" && node -e \"\nconst rgl = require\\('react-grid-layout'\\);\n// Check what the Responsive/ResponsiveGridLayout expects\nconsole.log\\(JSON.stringify\\(Object.keys\\(rgl\\), null, 2\\)\\);\n\" 2>&1 | head -40)",
+      "Bash(cd \"C:/.Projects/Command Center\" && npm run build 2>&1 | tail -60)",
+      "Bash(cd \"C:/.Projects/Command Center\" && npm run build 2>&1 | tail -20)",
+      "Bash(cd \"C:/.Projects/Command Center\" && npm run build 2>&1 | tail -15)",
+      "Bash(cd \"C:/.Projects/Command Center\" && npm run build 2>&1 | tail -10)",
+      "Bash(which jq:*)"
+    ]
+  }
+}

@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
+@theme {
+  --color-navy-950: #03060f;
+  --color-navy-900: #070d1a;
+  --color-navy-800: #0d1a2e;
+  --color-navy-700: #132440;
+
+  --color-neon-cyan: #00f5ff;
+  --color-neon-purple: #bf5fff;
+  --color-neon-glow: rgba(0, 245, 255, 0.12);
+
+  --shadow-glass: 0 4px 32px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-neon-cyan: 0 0 20px rgba(0, 245, 255, 0.4), 0 0 40px rgba(0, 245, 255, 0.15);
+  --shadow-neon-sm: 0 0 8px rgba(0, 245, 255, 0.3);
+
+  --backdrop-blur-glass: 12px;
+
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-slide-in-right: slide-in-right 0.3s ease-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(var(--cc-accent-rgb, 0, 245, 255), 0.6); }
+  50% { opacity: 0.8; text-shadow: 0 0 20px rgba(var(--cc-accent-rgb, 0, 245, 255), 1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes aurora-drift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --cc-accent: #ff8c00;
+  --cc-accent-rgb: 255, 140, 0;
+  --cc-bg: #03060f;
+  --cc-text: #a8d8ea;
+  --background: var(--cc-bg);
+  --foreground: var(--cc-text);
+  --border-glass: rgba(255, 255, 255, 0.08);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 20%, rgba(var(--cc-accent-rgb, 0, 245, 255), 0.08), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 80% 80%, rgba(191, 95, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 60% 30%, rgba(var(--cc-accent-rgb, 0, 245, 255), 0.05), transparent 70%);
+  background-size: 200% 200%;
+  animation: aurora-drift 35s ease-in-out infinite;
+}
+
+
+@utility bg-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(13, 26, 46, 0.7) 0%,
+    rgba(7, 13, 26, 0.85) 100%
+  );
+}
+
+@utility backdrop-blur-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility shadow-glass {
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+@utility shadow-neon-cyan {
+  box-shadow: 0 0 20px rgba(var(--cc-accent-rgb, 0, 245, 255), 0.4), 0 0 40px rgba(var(--cc-accent-rgb, 0, 245, 255), 0.15);
+}
+
+@utility shadow-neon-sm {
+  box-shadow: 0 0 8px rgba(var(--cc-accent-rgb, 0, 245, 255), 0.3);
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+@utility animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+@utility animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* react-grid-layout overrides */
+.react-grid-item.react-grid-placeholder {
+  background: rgba(var(--cc-accent-rgb, 0, 245, 255), 0.06) !important;
+  border: 1px dashed rgba(var(--cc-accent-rgb, 0, 245, 255), 0.25) !important;
+  border-radius: 16px !important;
+  opacity: 1 !important;
+}
+
+.react-resizable-handle {
+  width: 20px !important;
+  height: 20px !important;
+  background-image: none !important;
+  background: transparent !important;
+}
+
+.react-resizable-handle::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 5px !important;
+  bottom: 5px !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-right: 2px solid rgba(var(--cc-accent-rgb, 0, 245, 255), 0.3) !important;
+  border-bottom: 2px solid rgba(var(--cc-accent-rgb, 0, 245, 255), 0.3) !important;
+  border-radius: 1px !important;
+}
+
+.react-grid-item:hover .react-resizable-handle::after {
+  border-color: rgba(var(--cc-accent-rgb, 0, 245, 255), 0.6) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--cc-accent-rgb, 0, 245, 255), 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--cc-accent-rgb, 0, 245, 255), 0.4);
 }
